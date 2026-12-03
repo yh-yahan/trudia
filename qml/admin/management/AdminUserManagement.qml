@@ -400,7 +400,7 @@ Item {
                         UserService.createUser(newUsername.text,
                                                newPassword.text,
                                                newPasswordConfirm.text,
-                                               newRole.currentText)
+                                               newRole.currentValue)
 
                         newUsername.text = "";
                         newPassword.text = "";
@@ -498,16 +498,19 @@ Item {
 
             ComboBox {
                 id: editRole
-                model: ["admin", "service_staff", "kitchen_staff"]
-                Component.onCompleted: {
-                    if (editDialog.role === "admin")
-                        currentIndex = 0
-                    else if (editDialog.role === "service_staff")
-                        currentIndex = 1
-                    else if (editDialog.role === "kitchen_staff")
-                        currentIndex = 2
-                }
+                model: [
+                    { value: "admin", text: qsTr("Admin") },
+                    { value: "service_staff", text: qsTr("Service Staff") },
+                    { value: "kitchen_staff", text: qsTr("Kitchen Staff") }
+                ]
+
+                textRole: "text"
+                valueRole: "value"
+
+                currentIndex: indexOfValue(editDialog.role)
+
                 font.pixelSize: Theme.fontNormal
+                implicitHeight: 42
                 leftPadding: 10
                 rightPadding: 10
                 topPadding: 10
@@ -540,7 +543,7 @@ Item {
                     onClicked: {
                         var ok = UserService.updateUser(editDialog.userId,
                                                         editUsername.text,
-                                                        editRole.currentText)
+                                                        editRole.currentValue)
 
                         if (ok) {
                             editDialog.close()

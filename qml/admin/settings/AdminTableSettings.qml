@@ -80,26 +80,6 @@ ScrollView {
             }
         }
 
-        ColumnLayout {
-            spacing: 15
-            visible: layoutModeCombo.currentValue === "floor_plan"
-
-            ColumnLayout {
-                spacing: 10
-                Layout.fillWidth: true
-                Layout.leftMargin: 20
-
-                Text {
-                    text: qsTr("Visual floor plans allow tables to be positioned freely and support advanced restaurant layouts.")
-                    wrapMode: Text.WordWrap
-                    color: Theme.secondaryText
-                    font.pixelSize: Theme.fontNormal
-
-                    Layout.preferredWidth: 500
-                }
-            }
-        }
-
         Item {
             Layout.fillHeight: true
         }

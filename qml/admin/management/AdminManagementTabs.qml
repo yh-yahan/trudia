@@ -68,14 +68,14 @@ Rectangle {
                     focusPolicy: Qt.NoFocus
 
                     background: Rectangle {
-                        radius: 6
-                        color: root.selectedIndex === index ? Theme.primary() : Theme.surface
+                        radius: 2
+                        color: root.selectedIndex === index ? Theme.surface : Theme.background
                     }
 
                     contentItem: Text {
                         text: model.text
-                        color: root.selectedIndex === index ? "white" : Theme.text
-                        font.bold: true
+                        color: Theme.text
+                        font.bold: root.selectedIndex === index ? true : false
                         font.family: "Arial"
                         font.pixelSize: Theme.fontNormal
                         elide: Text.ElideRight

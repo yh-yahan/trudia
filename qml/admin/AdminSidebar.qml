@@ -43,18 +43,16 @@ Rectangle {
                 property int index: model.index
 
                 background: Rectangle {
-                    color: sidebarBackground.selectedIndex === index ? Theme.primary() : Theme.background
+                    color: sidebarBackground.selectedIndex === index ? Theme.surface : Theme.background
                 }
 
                 contentItem: Text {
                     text: model.text
-                    font.bold: true
+                    font.bold: sidebarBackground.selectedIndex === index ? true : false
                     font.pixelSize: Theme.fontNormal
                     anchors.centerIn: parent
                     verticalAlignment: Text.AlignVCenter
-                    color: sidebarBackground.selectedIndex === index
-                        ? "white"
-                        : (enabled ? Theme.text : Theme.secondaryText)
+                    color: enabled ? Theme.text : Theme.secondaryText
                     elide: Text.ElideRight
                 }
 

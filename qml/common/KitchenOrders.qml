@@ -49,6 +49,8 @@ Item {
         spacing: 16
 
         KitchenColumn {
+            Layout.fillWidth: true
+            Layout.preferredWidth: 1
             title: qsTr("NEW")
             model: pendingOrders
             actionText: qsTr("START")
@@ -56,6 +58,8 @@ Item {
         }
 
         KitchenColumn {
+            Layout.fillWidth: true
+            Layout.preferredWidth: 1
             title: qsTr("PREPARING")
             model: preparingOrders
             actionText: qsTr("MARK READY")
@@ -63,6 +67,8 @@ Item {
         }
 
         KitchenColumn {
+            Layout.fillWidth: true
+            Layout.preferredWidth: 1
             title: qsTr("READY")
             model: readyOrders
             actionText: qsTr("SERVE")
@@ -103,7 +109,9 @@ Item {
             delegate: Rectangle {
                 width: ListView.view.width
                 color: Theme.surface
-                radius: 6
+                radius: 4
+                border.width: 2
+                border.color: Theme.border
                 implicitHeight: content.implicitHeight + 24
 
                 ColumnLayout {
@@ -209,27 +217,9 @@ Item {
                         wrapMode: Text.Wrap
                     }
 
-                    Button {
-                        Layout.fillWidth: true
-                        text: actionText
-                        Layout.preferredHeight: 38
-
-                        background: Rectangle {
-                            color: Theme.primary()
-                            radius: 4
-                        }
-
-                        contentItem: Text {
-                            text: actionText
-                            color: "white"
-                            font.bold: true
-                            horizontalAlignment: Text.AlignHCenter
-                            verticalAlignment: Text.AlignVCenter
-                            font.pixelSize: Theme.fontNormal
-                        }
-
-                        hoverEnabled: false
-                        focusPolicy: Qt.NoFocus
+                    MouseArea {
+                        anchors.fill: parent
+                        cursorShape: Qt.PointingHandCursor
 
                         onClicked: {
                             KitchenOrderService.markState(

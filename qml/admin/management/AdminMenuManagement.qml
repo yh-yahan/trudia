@@ -172,7 +172,7 @@ Item {
                     bottomPadding: 8
                     background: Rectangle {
                         color: Theme.surface
-                        radius: 6
+                        radius: 2
                         border.color: Theme.border
                         border.width: 1
                     }
@@ -238,8 +238,8 @@ Item {
 
                             width: categoryListView.width
                             height: 44
-                            radius: 8
-                            color: selected ? Theme.primary() : Theme.surface
+                            radius: 2
+                            color: selected ? Theme.surface : Theme.background
 
                             function commitEdit() {
                                 const newName = editedCategory.trim()
@@ -297,7 +297,8 @@ Item {
                                 anchors.right: parent.right
                                 anchors.margins: 12
                                 font.pixelSize: Theme.fontNormal
-                                color: categoryRect.selected ? "white" : Theme.text
+                                color: Theme.text
+                                font.bold: categoryRect.selected === id ? true : false
                             }
 
                             TextField {
@@ -313,8 +314,8 @@ Item {
                                 font.pixelSize: Theme.fontNormal
                                 background: Rectangle {
                                     color: Theme.background
-                                    radius: 6
-                                    border.color: Theme.primary()
+                                    radius: 2
+                                    border.color: Theme.border
                                 }
                                 onTextChanged: categoryRect.editedCategory = text
                                 onActiveFocusChanged: {
@@ -362,7 +363,7 @@ Item {
                         onAccepted: addCategoryButton.clicked()
                         background: Rectangle {
                             color: Theme.background
-                            radius: 8
+                            radius: 2
                             border.color: Theme.border
                             border.width: 1
                         }
@@ -376,7 +377,7 @@ Item {
                         focusPolicy: Qt.NoFocus
                         background: Rectangle {
                             color: Theme.primary()
-                            radius: 8
+                            radius: 2
                         }
                         contentItem: Text {
                             text: qsTr("Add category")
@@ -444,7 +445,7 @@ Item {
 
                             width: itemListView.width
                             height: 58
-                            radius: 8
+                            radius: 4
                             color: selected ? Theme.surface : Theme.background
                             border.width: 1
                             border.color: selected ? Theme.primary() : Theme.border
@@ -509,7 +510,7 @@ Item {
                         visible: MenuService.currentCategoryId !== -1
                         Layout.fillWidth: true
                         implicitHeight: newItemColumn.implicitHeight + 16
-                        radius: 10
+                        radius: 6
                         color: Theme.surface
                         border.color: Theme.border
                         border.width: 1
@@ -537,7 +538,7 @@ Item {
                                     placeholderTextColor: Theme.secondaryText
                                     background: Rectangle {
                                         color: Theme.background
-                                        radius: 6
+                                        radius: 2
                                         border.color: Theme.border
                                     }
                                 }
@@ -555,7 +556,7 @@ Item {
                                     placeholderTextColor: Theme.secondaryText
                                     background: Rectangle {
                                         color: Theme.background
-                                        radius: 6
+                                        radius: 2
                                         border.color: Theme.border
                                     }
                                 }
@@ -572,7 +573,7 @@ Item {
                                     placeholderTextColor: Theme.secondaryText
                                     background: Rectangle {
                                         color: Theme.background
-                                        radius: 6
+                                        radius: 2
                                         border.color: Theme.border
                                     }
                                 }
@@ -583,28 +584,16 @@ Item {
 
                                 CheckBox {
                                     id: newItemAvailable
+                                    text: qsTr("Available")
                                     checked: true
                                     font.pixelSize: Theme.fontNormal
-                                    contentItem: Text {
-                                        text: qsTr("Available")
-                                        color: Theme.text
-                                        leftPadding: 24
-                                        font.pixelSize: Theme.fontNormal
-                                        verticalAlignment: Text.AlignVCenter
-                                    }
                                 }
 
                                 CheckBox {
                                     id: newItemTaxable
+                                    text: qsTr("Taxable")
                                     checked: true
                                     font.pixelSize: Theme.fontNormal
-                                    contentItem: Text {
-                                        text: qsTr("Taxable")
-                                        color: Theme.text
-                                        leftPadding: 24
-                                        font.pixelSize: Theme.fontNormal
-                                        verticalAlignment: Text.AlignVCenter
-                                    }
                                 }
 
                                 Item { Layout.fillWidth: true }
@@ -617,7 +606,7 @@ Item {
                                     rightPadding: 16
                                     background: Rectangle {
                                         color: Theme.primary()
-                                        radius: 6
+                                        radius: 2
                                     }
                                     contentItem: Text {
                                         text: qsTr("Add item")
@@ -692,7 +681,7 @@ Item {
                         placeholderTextColor: Theme.secondaryText
                         background: Rectangle {
                             color: Theme.surface
-                            radius: 6
+                            radius: 2
                             border.color: Theme.border
                         }
                     }
@@ -713,7 +702,7 @@ Item {
                             placeholderTextColor: Theme.secondaryText
                             background: Rectangle {
                                 color: Theme.surface
-                                radius: 6
+                                radius: 2
                                 border.color: Theme.border
                             }
                         }
@@ -730,7 +719,7 @@ Item {
                             placeholderTextColor: Theme.secondaryText
                             background: Rectangle {
                                 color: Theme.surface
-                                radius: 6
+                                radius: 2
                                 border.color: Theme.border
                             }
                         }
@@ -739,23 +728,14 @@ Item {
                     RowLayout {
                         CheckBox {
                             id: editAvailable
-                            contentItem: Text {
-                                text: qsTr("Available")
-                                color: Theme.text
-                                leftPadding: 24
-                                font.pixelSize: Theme.fontNormal
-                                verticalAlignment: Text.AlignVCenter
-                            }
+                            text: qsTr("Available")
+                            font.pixelSize: Theme.fontNormal
                         }
+
                         CheckBox {
                             id: editTaxable
-                            contentItem: Text {
-                                text: qsTr("Taxable")
-                                color: Theme.text
-                                leftPadding: 24
-                                font.pixelSize: Theme.fontNormal
-                                verticalAlignment: Text.AlignVCenter
-                            }
+                            text: qsTr("Taxable")
+                            font.pixelSize: Theme.fontNormal
                         }
                     }
 
@@ -769,7 +749,7 @@ Item {
                             focusPolicy: Qt.NoFocus
                             background: Rectangle {
                                 color: Theme.primary()
-                                radius: 6
+                                radius: 2
                             }
                             contentItem: Text {
                                 text: qsTr("Save")
@@ -804,7 +784,7 @@ Item {
                             focusPolicy: Qt.NoFocus
                             background: Rectangle {
                                 color: "#c62828"
-                                radius: 6
+                                radius: 2
                             }
                             contentItem: Text {
                                 text: qsTr("Delete")
@@ -886,7 +866,7 @@ Item {
                             bottomPadding: 6
                             background: Rectangle {
                                 color: Theme.surface
-                                radius: 6
+                                radius: 2
                                 border.color: Theme.border
                             }
                             contentItem: Text {
@@ -920,7 +900,7 @@ Item {
 
                             width: attachedGroupList.width
                             implicitHeight: attachedCol.implicitHeight + 16
-                            radius: 8
+                            radius: 6
                             color: Theme.surface
                             border.color: Theme.border
                             border.width: 1
@@ -952,7 +932,7 @@ Item {
                                         bottomPadding: 4
                                         background: Rectangle {
                                             color: Theme.background
-                                            radius: 4
+                                            radius: 2
                                             border.color: Theme.border
                                         }
                                         contentItem: Text {
@@ -1068,7 +1048,7 @@ Item {
 
         background: Rectangle {
             color: Theme.background
-            radius: 12
+            radius: 6
             border.color: Theme.border
         }
 
@@ -1103,7 +1083,7 @@ Item {
 
                     width: libraryList.width
                     implicitHeight: groupBody.implicitHeight + 20
-                    radius: 10
+                    radius: 6
                     color: Theme.surface
                     border.color: Theme.border
                     border.width: 1
@@ -1171,7 +1151,7 @@ Item {
                                     bottomPadding: 4
                                     background: Rectangle {
                                         color: Theme.background
-                                        radius: 4
+                                        radius: 2
                                         border.color: Theme.border
                                     }
                                     contentItem: Text {
@@ -1209,7 +1189,7 @@ Item {
                                 placeholderTextColor: Theme.secondaryText
                                 background: Rectangle {
                                     color: Theme.background
-                                    radius: 6
+                                    radius: 2
                                     border.color: Theme.border
                                 }
                             }
@@ -1230,20 +1210,15 @@ Item {
                                 placeholderTextColor: Theme.secondaryText
                                 background: Rectangle {
                                     color: Theme.background
-                                    radius: 6
+                                    radius: 2
                                     border.color: Theme.border
                                 }
                             }
 
                             CheckBox {
                                 id: optionDefault
-                                contentItem: Text {
-                                    text: qsTr("Default")
-                                    color: Theme.text
-                                    leftPadding: 22
-                                    font.pixelSize: Theme.fontSmall
-                                    verticalAlignment: Text.AlignVCenter
-                                }
+                                text: qsTr("Default")
+                                font.pixelSize: Theme.fontNormal
                             }
 
                             Button {
@@ -1254,7 +1229,7 @@ Item {
                                 rightPadding: 10
                                 background: Rectangle {
                                     color: Theme.primary()
-                                    radius: 6
+                                    radius: 2
                                 }
                                 contentItem: Text {
                                     text: qsTr("Add")
@@ -1292,7 +1267,7 @@ Item {
                             bottomPadding: 6
                             background: Rectangle {
                                 color: "#c62828"
-                                radius: 6
+                                radius: 2
                             }
                             contentItem: Text {
                                 text: qsTr("Delete group")
@@ -1321,7 +1296,7 @@ Item {
             Rectangle {
                 Layout.fillWidth: true
                 implicitHeight: newGroupCol.implicitHeight + 16
-                radius: 10
+                radius: 6
                 color: Theme.surface
                 border.color: Theme.border
                 border.width: 1
@@ -1352,7 +1327,7 @@ Item {
                         placeholderTextColor: Theme.secondaryText
                         background: Rectangle {
                             color: Theme.background
-                            radius: 6
+                            radius: 2
                             border.color: Theme.border
                         }
                     }
@@ -1379,7 +1354,7 @@ Item {
                             inputMethodHints: Qt.ImhDigitsOnly
                             background: Rectangle {
                                 color: Theme.background
-                                radius: 6
+                                radius: 2
                                 border.color: Theme.border
                             }
                         }
@@ -1395,20 +1370,15 @@ Item {
                             inputMethodHints: Qt.ImhDigitsOnly
                             background: Rectangle {
                                 color: Theme.background
-                                radius: 6
+                                radius: 2
                                 border.color: Theme.border
                             }
                         }
 
                         CheckBox {
                             id: groupRequired
-                            contentItem: Text {
-                                text: qsTr("Required")
-                                color: Theme.text
-                                leftPadding: 24
-                                font.pixelSize: Theme.fontNormal
-                                verticalAlignment: Text.AlignVCenter
-                            }
+                            text: qsTr("Required")
+                            font.pixelSize: Theme.fontNormal
                         }
                     }
 
@@ -1419,7 +1389,7 @@ Item {
                         focusPolicy: Qt.NoFocus
                         background: Rectangle {
                             color: Theme.primary()
-                            radius: 6
+                            radius: 2
                         }
                         contentItem: Text {
                             text: qsTr("Create group")

@@ -277,7 +277,9 @@ Item {
                 checked: currentOrderType === "dine_in"
                 hoverEnabled: false
                 focusPolicy: Qt.NoFocus
-                background: Rectangle { radius: 6; color: dineInBtn.checked ? Theme.primary() : Theme.surface }
+                background: Rectangle { 
+                    color: dineInBtn.checked ? Qt.rgba(Theme.primary().r, Theme.primary().g, Theme.primary().b, 0.7) : Theme.surface 
+                }
                 contentItem: Label {
                     text: qsTr("Dine In")
                     color: dineInBtn.checked ? "white" : Theme.text
@@ -298,7 +300,9 @@ Item {
                 checked: currentOrderType === "takeaway"
                 hoverEnabled: false
                 focusPolicy: Qt.NoFocus
-                background: Rectangle { radius: 6; color: takeawayBtn.checked ? Theme.primary() : Theme.surface }
+                background: Rectangle { 
+                    color: takeawayBtn.checked ? Qt.rgba(Theme.primary().r, Theme.primary().g, Theme.primary().b, 0.7) : Theme.surface 
+                }
                 contentItem: Label {
                     text: qsTr("Takeaway")
                     color: takeawayBtn.checked ? "white" : Theme.text
@@ -319,7 +323,9 @@ Item {
                 checked: currentOrderType === "delivery"
                 hoverEnabled: false
                 focusPolicy: Qt.NoFocus
-                background: Rectangle { radius: 6; color: deliveryBtn.checked ? Theme.primary() : Theme.surface }
+                background: Rectangle {
+                    color: deliveryBtn.checked ? Qt.rgba(Theme.primary().r, Theme.primary().g, Theme.primary().b, 0.7) : Theme.surface
+                }
                 contentItem: Label {
                     text: qsTr("Delivery")
                     color: deliveryBtn.checked ? "white" : Theme.text
@@ -339,9 +345,9 @@ Item {
 
             // categories
             Rectangle {
-                width: 220
+                Layout.preferredWidth: Math.max(120, Math.min(240, parent.width * 0.18))
                 Layout.fillHeight: true
-                radius: 6
+                radius: 2
                 color: Theme.background
 
                 ColumnLayout {
@@ -371,8 +377,8 @@ Item {
 
                             width: ListView.view.width
                             height: 44
-                            radius: 4
-                            color: MenuService.currentCategoryId === id ? Theme.primary() : Theme.background
+                            radius: 2
+                            color: MenuService.currentCategoryId === id ? Theme.surface : Theme.background
 
                             Text {
                                 text: name
@@ -380,7 +386,8 @@ Item {
                                 anchors.left: parent.left
                                 anchors.leftMargin: 12
                                 font.pixelSize: Theme.fontNormal
-                                color: MenuService.currentCategoryId === id ? "white" : Theme.text
+                                font.bold: MenuService.currentCategoryId === id ? true : false
+                                color: Theme.text
                             }
 
                             MouseArea {
@@ -421,7 +428,7 @@ Item {
                         visible: MenuService.currentCategoryId !== -1
                         model: MenuService.menuItemModel
                         clip: true
-                        spacing: 4
+                        spacing: 8
 
                         delegate: Rectangle {
                             required property int id
@@ -431,55 +438,62 @@ Item {
                             required property bool available
 
                             width: ListView.view.width
-                            height: 54
-                            radius: 6
-                            color: Theme.surface
+                            height: 60
+                            radius: 4
+                            color: mouseArea.containsMouse ? Theme.surface : Theme.background
                             border.color: Theme.border
                             border.width: 1
 
                             RowLayout {
                                 anchors.fill: parent
-                                anchors.margins: 8
-                                spacing: 10
+                                anchors.margins: 12
+                                spacing: 12
 
-                                Column {
+                                ColumnLayout {
                                     Layout.fillWidth: true
+                                    Layout.alignment: Qt.AlignVCenter
+                                    spacing: 2
+
                                     Text {
+                                        Layout.fillWidth: true
                                         text: item
                                         color: available ? Theme.text : Theme.secondaryText
                                         font.pixelSize: Theme.fontNormal
+                                        font.bold: true
                                         elide: Text.ElideRight
-                                        width: parent.width
+                                        wrapMode: Text.WordWrap
+                                        verticalAlignment: Text.AlignVCenter
                                     }
+
                                     Text {
-                                        text: available
-                                              ? ((portion || "") + (portion ? " · " : "") + currencySymbol + price.toFixed(2))
-                                              : qsTr("Unavailable")
+                                        Layout.fillWidth: true
+                                        text: available ? (portion || "") : qsTr("Unavailable")
                                         color: available ? Theme.secondaryText : "#c62828"
                                         font.pixelSize: Theme.fontSmall
+                                        elide: Text.ElideRight
+                                        wrapMode: Text.WordWrap
+                                        verticalAlignment: Text.AlignVCenter
                                     }
                                 }
 
-                                Button {
-                                    text: qsTr("Add")
-                                    enabled: available
-                                    hoverEnabled: false
-                                    focusPolicy: Qt.NoFocus
-                                    leftPadding: 14; rightPadding: 14
-                                    topPadding: 6; bottomPadding: 6
-                                    background: Rectangle {
-                                        radius: 4
-                                        color: available ? Theme.primary() : Theme.secondaryText
-                                    }
-                                    contentItem: Text {
-                                        text: qsTr("Add")
-                                        color: "white"
-                                        font.bold: true
-                                        font.pixelSize: Theme.fontNormal
-                                        horizontalAlignment: Text.AlignHCenter
-                                        verticalAlignment: Text.AlignVCenter
-                                    }
-                                    onClicked: modifierPicker.openFor(id, item, price, portion || "")
+                                Text {
+                                    text: currencySymbol + price.toFixed(2)
+                                    color: available ? Theme.text : Theme.secondaryText
+                                    font.pixelSize: Theme.fontNormal
+                                    font.bold: true
+                                    Layout.alignment: Qt.AlignVCenter
+                                }
+                            }
+
+                            MouseArea {
+                                id: mouseArea
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                enabled: available
+                                cursorShape: available ? Qt.PointingHandCursor : Qt.ArrowCursor
+
+                                onClicked: {
+                                    modifierPicker.openFor(id, item, price, portion || "")
                                 }
                             }
                         }
@@ -559,7 +573,10 @@ Item {
                             focusPolicy: Qt.NoFocus
                             leftPadding: 12; rightPadding: 12
                             topPadding: 10; bottomPadding: 10
-                            background: Rectangle { color: Theme.primary(); radius: 4 }
+                            background: Rectangle {
+                                color: Theme.primary();
+                                radius: 4
+                            }
                             contentItem: Text {
                                 text: qsTr("Print Ticket")
                                 color: "white"
@@ -905,7 +922,10 @@ Item {
                         leftPadding: 15; rightPadding: 15
                         topPadding: 15; bottomPadding: 15
                         Layout.topMargin: floorPlanMode ? 0 : 15
-                        background: Rectangle { radius: 6; color: Theme.primary() }
+                        background: Rectangle {
+                            radius: 4;
+                            color: Theme.primary()
+                        }
                         contentItem: Text {
                             text: currentOrderId >= 0
                                   ? (floorPlanMode ? qsTr("Update Order") : qsTr("Edit Order"))

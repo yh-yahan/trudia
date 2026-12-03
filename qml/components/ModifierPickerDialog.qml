@@ -25,7 +25,7 @@ Dialog {
 
     background: Rectangle {
         color: Theme.background
-        radius: 12
+        radius: 4
         border.color: Theme.border
     }
 
@@ -275,7 +275,7 @@ Dialog {
 
                 width: groupList.width
                 implicitHeight: groupCol.implicitHeight + 20
-                radius: 10
+                radius: 4
                 color: Theme.surface
                 border.color: Theme.border
                 border.width: 1
@@ -350,9 +350,9 @@ Dialog {
                             }
 
                             background: Rectangle {
-                                radius: 8
-                                color: parent.chosen ? Theme.primary() : Theme.background
-                                border.color: parent.chosen ? Theme.primary() : Theme.border
+                                radius: 4
+                                color: parent.chosen ? Qt.rgba(Theme.primary().r, Theme.primary().g, Theme.primary().b, 0.4) : Theme.background
+                                border.color: parent.chosen ? Qt.rgba(Theme.primary().r, Theme.primary().g, Theme.primary().b, 0.7) : Theme.border
                             }
 
                             contentItem: RowLayout {
@@ -404,7 +404,7 @@ Dialog {
                 focusPolicy: Qt.NoFocus
                 background: Rectangle {
                     color: Theme.surface
-                    radius: 8
+                    radius: 4
                     border.color: Theme.border
                 }
                 contentItem: Text {
@@ -424,7 +424,7 @@ Dialog {
                 focusPolicy: Qt.NoFocus
                 background: Rectangle {
                     color: Theme.primary()
-                    radius: 8
+                    radius: 4
                 }
                 contentItem: Text {
                     text: root.editIndex >= 0 ? qsTr("Update") : qsTr("Add to order")

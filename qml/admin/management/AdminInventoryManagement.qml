@@ -50,8 +50,6 @@ Item {
     property string searchText: ""
     property string typeFilter: "All"
 
-    // salePausedAt is an ISO timestamp string when sales are paused, otherwise null.
-    // deletedAt is never written by this page; create/update always send null.
     property var formSalePausedAt: null
 
     readonly property int liveCount: {
@@ -257,13 +255,15 @@ Item {
                 }
 
                 Text {
-                    text: {
-                        var parts = [ qsTr("%1 items").arg(liveCount) ]
-                        if (lowStockCount > 0)
-                            parts.push(qsTr("%1 low stock").arg(lowStockCount))
-                        return parts.join("  ·  ")
-                    }
-                    color: lowStockCount > 0 ? "#c45c5c" : Theme.secondaryText
+                    text: qsTr("%1 items").arg(liveCount)
+                    color: Theme.secondaryText
+                    font.pixelSize: Theme.fontNormal
+                }
+
+                Text {
+                    visible: lowStockCount > 0
+                    text: qsTr("%1 low stock").arg(lowStockCount)
+                    color: "#c45c5c"
                     font.pixelSize: Theme.fontNormal
                 }
             }
@@ -280,7 +280,7 @@ Item {
                 rightPadding: 12
                 background: Rectangle {
                     color: Theme.surface
-                    radius: 4
+                    radius: 2
                     border.width: 1
                     border.color: searchField.activeFocus ? Theme.primary() : Theme.border
                 }
@@ -295,7 +295,7 @@ Item {
                 bottomPadding: 8
                 background: Rectangle {
                     color: Theme.primary()
-                    radius: 4
+                    radius: 2
                 }
                 contentItem: Text {
                     text: qsTr("New item")
@@ -320,9 +320,9 @@ Item {
                     required property var modelData
                     height: 28
                     width: chipLabel.implicitWidth + 20
-                    radius: 8
-                    color: root.typeFilter === modelData.key ? Theme.primary() : Theme.surface
-                    border.width: root.typeFilter === modelData.key ? 0 : 1
+                    radius: 4
+                    color: root.typeFilter === modelData.key ? Theme.surface : Theme.background
+                    border.width: 2
                     border.color: Theme.border
 
                     Text {
@@ -352,7 +352,7 @@ Item {
                 Layout.fillWidth: !formOpen
                 Layout.fillHeight: true
                 color: Theme.surface
-                radius: 12
+                radius: 6
 
                 ColumnLayout {
                     anchors.fill: parent
@@ -398,13 +398,6 @@ Item {
                                     anchors.margins: 10
                                     spacing: 10
 
-                                    Rectangle {
-                                        width: 8
-                                        height: 40
-                                        radius: 4
-                                        color: saleIsPaused ? Theme.border : (isLow ? "#c45c5c" : Theme.primary())
-                                    }
-
                                     ColumnLayout {
                                         Layout.fillWidth: true
                                         spacing: 2
@@ -421,13 +414,13 @@ Item {
 
                                         Text {
                                             text: catalogLabel(typeCatalog, type)
-                                                  + "  ·  " + catalogLabel(unitCatalog, baseUnit)
-                                                  + (saleIsPaused ? ("  ·  " + qsTr("Sale paused")) : "")
+                                                + " (" + catalogLabel(unitCatalog, baseUnit) + ")"
+                                                + (saleIsPaused ? " (" + qsTr("Sale paused") + ")" : "")
                                             color: Theme.secondaryText
                                             font.pixelSize: Theme.fontNormal
                                             elide: Text.ElideRight
                                             Layout.fillWidth: true
-                                        }
+                                        } 
                                     }
 
                                     ColumnLayout {
@@ -435,7 +428,7 @@ Item {
 
                                         Text {
                                             text: quantity
-                                            color: isLow ? "#c45c5c" : Theme.text
+                                            color: isLow ? "#c45c5c" : saleIsPaused ? Theme.secondaryText : Theme.text
                                             font.pixelSize: Theme.fontNormal
                                             font.bold: true
                                             horizontalAlignment: Text.AlignRight
@@ -484,7 +477,7 @@ Item {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 color: Theme.surface
-                radius: 12
+                radius: 6
 
                 ColumnLayout {
                     anchors.fill: parent
@@ -515,7 +508,7 @@ Item {
                             bottomPadding: 6
                             background: Rectangle {
                                 color: "#c45c5c"
-                                radius: 4
+                                radius: 2
                             }
                             contentItem: Text {
                                 text: qsTr("Delete")
@@ -551,19 +544,10 @@ Item {
                             TextField {
                                 id: formName
                                 Layout.fillWidth: true
-                                height: 40
-                                placeholderText: qsTr("e.g. Espresso beans")
+                                implicitHeight: 40
                                 color: Theme.text
                                 font.pixelSize: Theme.fontNormal
                                 placeholderTextColor: Theme.secondaryText
-                                leftPadding: 12
-                                rightPadding: 12
-                                background: Rectangle {
-                                    color: Theme.background
-                                    radius: 4
-                                    border.width: 1
-                                    border.color: formName.activeFocus ? Theme.primary() : Theme.border
-                                }
                                 Keys.onReturnPressed: saveForm()
                             }
 
@@ -722,7 +706,7 @@ Item {
                                     bottomPadding: 8
                                     background: Rectangle {
                                         color: formSalePausedAt ? Theme.primary() : Theme.background
-                                        radius: 4
+                                        radius: 2
                                         border.width: formSalePausedAt ? 0 : 1
                                         border.color: Theme.border
                                     }
@@ -760,7 +744,7 @@ Item {
                             bottomPadding: 12
                             background: Rectangle {
                                 color: Theme.background
-                                radius: 4
+                                radius: 2
                                 border.width: 1
                                 border.color: Theme.border
                             }
@@ -784,7 +768,7 @@ Item {
                             bottomPadding: 12
                             background: Rectangle {
                                 color: Theme.primary()
-                                radius: 4
+                                radius: 2
                             }
                             contentItem: Text {
                                 text: creating ? qsTr("Create item") : qsTr("Save changes")

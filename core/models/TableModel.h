@@ -10,6 +10,9 @@ class TableModel : public QAbstractListModel
 {
     Q_OBJECT
 
+    Q_PROPERTY(int totalSeats READ totalSeats NOTIFY totalSeatsChanged)
+    Q_PROPERTY(int count READ count NOTIFY countChanged)
+
 public:
     enum Roles {
         IdRole = Qt::UserRole + 1,
@@ -24,8 +27,15 @@ public:
     QVariant data(const QModelIndex &index, int role) const override;
     QHash<int, QByteArray> roleNames() const override;
 
+    int totalSeats() const;
+    int count() const;
+
     void reload();
     void clear();
+
+signals:
+    void totalSeatsChanged();
+    void countChanged();
 
 private:
     TableRepository &m_repo;

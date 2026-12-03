@@ -45,6 +45,20 @@ QHash<int, QByteArray> TableModel::roleNames() const
     };
 }
 
+int TableModel::totalSeats() const
+{
+    int total = 0;
+
+    for (const Table &table : m_data) total += table.capacity;
+
+    return total;
+}
+
+int TableModel::count() const
+{
+    return m_data.size();
+}
+
 void TableModel::reload()
 {
     beginResetModel();
@@ -59,6 +73,9 @@ void TableModel::reload()
     }
 
     endResetModel();
+    
+    emit totalSeatsChanged();
+    emit countChanged();
 }
 
 void TableModel::clear()
@@ -66,4 +83,7 @@ void TableModel::clear()
     beginResetModel();
     m_data.clear();
     endResetModel();
+
+    emit totalSeatsChanged();
+    emit countChanged();
 }

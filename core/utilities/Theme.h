@@ -57,8 +57,8 @@ public:
 
     Q_INVOKABLE QColor surface() const {
         return m_systemTheme->darkMode()
-            ? QColor("#1E1E1E")
-            : QColor("#F5F5F5");
+            ? QColor("#202020")
+            : QColor("#f1f0f0");
     }
 
     Q_INVOKABLE QColor border() const {

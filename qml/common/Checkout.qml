@@ -385,7 +385,7 @@ Item {
             Rectangle {
                 Layout.preferredWidth: 300
                 Layout.fillHeight: true
-                radius: 8
+                radius: 4
                 color: Theme.background
                 border.color: Theme.border
                 border.width: 1
@@ -415,14 +415,14 @@ Item {
                                 delegate: Rectangle {
                                     Layout.fillWidth: true
                                     Layout.fillHeight: true
-                                    radius: 4
-                                    color: listMode === modelData.key ? Theme.primary() : "transparent"
+                                    radius: 2
+                                    color: listMode === modelData.key ? Theme.surface : "transparent"
 
                                     Text {
                                         anchors.centerIn: parent
                                         text: modelData.label
-                                        color: listMode === modelData.key ? "white" : Theme.secondaryText
-                                        font.bold: true
+                                        color: listMode === modelData.key ? Theme.text : Theme.secondaryText
+                                        font.bold: listMode === modelData.key ? true : false
                                         font.pixelSize: Theme.fontNormal
                                     }
 
@@ -445,23 +445,11 @@ Item {
 
                         delegate: Rectangle {
                             width: ticketList.width
-                            height: 78
-                            radius: 10
-                            color: {
-                                if (listMode === "open" && selectedSession === modelData)
-                                    return Theme.background
-                                if (listMode === "paid" && selectedRecent === modelData)
-                                    return Theme.background
-                                return "transparent"
-                            }
-                            border.width: 2
-                            border.color: {
-                                if (listMode === "open" && selectedSession === modelData)
-                                    return Theme.primary()
-                                if (listMode === "paid" && selectedRecent === modelData)
-                                    return Theme.green
-                                return "transparent"
-                            }
+                            height: 74
+                            radius: 4
+                            border.color: Theme.border
+                            border.width: 1
+                            color: Theme.surface
 
                             MouseArea {
                                 anchors.fill: parent
@@ -477,13 +465,6 @@ Item {
                                 anchors.fill: parent
                                 anchors.margins: 12
                                 spacing: 8
-
-                                Rectangle {
-                                    width: 6
-                                    Layout.fillHeight: true
-                                    radius: 3
-                                    color: listMode === "open" ? Theme.primary() : Theme.green
-                                }
 
                                 Column {
                                     Layout.fillWidth: true
@@ -532,35 +513,7 @@ Item {
             Rectangle {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                radius: 8
                 color: Theme.background
-                border.color: Theme.border
-                border.width: 1
-
-                // Empty state
-                Column {
-                    anchors.centerIn: parent
-                    spacing: 8
-                    visible: !hasOpenSelection && !hasPaidSelection
-                    width: parent.width * 0.7
-
-                    Text {
-                        anchors.horizontalCenter: parent.horizontalCenter
-                        text: qsTr("Select a ticket")
-                        color: Theme.text
-                        font.bold: true
-                        font.pixelSize: Theme.fontNormal + 2
-                    }
-
-                    Text {
-                        width: parent.width
-                        wrapMode: Text.WordWrap
-                        horizontalAlignment: Text.AlignHCenter
-                        text: qsTr("Choose an open ticket to take payment, or a paid ticket to reprint a receipt.")
-                        color: Theme.secondaryText
-                        font.pixelSize: Theme.fontSmall
-                    }
-                }
 
                 ColumnLayout {
                     anchors.fill: parent
@@ -753,35 +706,10 @@ Item {
             Rectangle {
                 Layout.preferredWidth: 340
                 Layout.fillHeight: true
-                radius: 8
+                radius: 4
                 color: Theme.background
                 border.color: Theme.border
                 border.width: 1
-
-                // Placeholder when nothing is selected
-                Column {
-                    anchors.centerIn: parent
-                    spacing: 6
-                    visible: !hasOpenSelection && !hasPaidSelection
-                    width: parent.width - 32
-
-                    Text {
-                        anchors.horizontalCenter: parent.horizontalCenter
-                        text: qsTr("Payment")
-                        color: Theme.text
-                        font.bold: true
-                        font.pixelSize: Theme.fontNormal
-                    }
-
-                    Text {
-                        width: parent.width
-                        wrapMode: Text.WordWrap
-                        horizontalAlignment: Text.AlignHCenter
-                        text: qsTr("Totals and payment options will appear here.")
-                        color: Theme.secondaryText
-                        font.pixelSize: Theme.fontSmall
-                    }
-                }
 
                 // Open ticket payment panel
                 Flickable {
@@ -855,7 +783,7 @@ Item {
 
                                     background: Rectangle {
                                         radius: 4
-                                        color: enabled ? Theme.primary() : Theme.background
+                                        color: enabled ? Qt.rgba(Theme.primary().r, Theme.primary().g, Theme.primary().b, 0.7) : Theme.background
                                     }
 
                                     contentItem: Text {
@@ -984,9 +912,9 @@ Item {
                                                                          : paymentMethod === modelData.key
 
                                         background: Rectangle {
-                                            radius: 8
-                                            color: parent.selected ? Theme.primary() : Theme.background
-                                            border.color: parent.selected ? Theme.primary() : Theme.border
+                                            radius: 2
+                                            color: parent.selected ? Qt.rgba(Theme.primary().r, Theme.primary().g, Theme.primary().b, 0.7) : Theme.background
+                                            border.color: parent.selected ? Qt.rgba(Theme.primary().r, Theme.primary().g, Theme.primary().b, 0.7) : Theme.border
                                             border.width: 1
                                         }
 
@@ -1236,7 +1164,7 @@ Item {
                             focusPolicy: Qt.NoFocus
 
                             background: Rectangle {
-                                radius: 10
+                                radius: 4
                                 color: parent.enabled ? Theme.primary() : Theme.background
                             }
 

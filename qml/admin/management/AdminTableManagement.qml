@@ -31,6 +31,59 @@ Item {
             color: Theme.text
         }
 
+        RowLayout {
+            Layout.fillWidth: true
+            spacing: 12
+
+            Repeater {
+                model: [
+                    {
+                        label: qsTr("Total Tables"),
+                        value: TableService.tableModel.count
+                    },
+                    {
+                        label: qsTr("Total Seats"),
+                        value: TableService.tableModel.totalSeats
+                    },
+                    {
+                        label: qsTr("Average Capacity"),
+                        value: TableService.tableModel.count > 0
+                               ? (TableService.tableModel.totalSeats /
+                                  TableService.tableModel.count).toFixed(1)
+                               : "0.0"
+                    }
+                ]
+
+                delegate: Rectangle {
+                    Layout.fillWidth: true
+                    Layout.preferredHeight: 105
+
+                    radius: 4
+                    color: Theme.surface
+                    border.color: Theme.border
+
+                    ColumnLayout {
+                        anchors.fill: parent
+                        anchors.margins: 16
+                        spacing: 5
+
+                        Text {
+                            text: modelData.label
+                            color: Theme.secondaryText
+                            font.pixelSize: Theme.fontNormal
+                        }
+
+                        Text {
+                            text: modelData.value
+                            color: Theme.text
+                            font.pixelSize: Theme.fontMedium
+                            font.bold: true
+                        }
+                    }
+                }
+            }
+        }
+
         Rectangle {
             Layout.fillWidth: true
             height: 36
@@ -239,63 +292,49 @@ Item {
                     color: Theme.text
                     font.pixelSize: Theme.fontNormal
                     placeholderTextColor: Theme.secondaryText
-                    background: Rectangle {
-                        color: Theme.surface
-                        radius: 4
-                        border.color: Theme.border
-                    }
-                    onActiveFocusChanged: {
-                        background.border.color = activeFocus ? Theme.primary() : Theme.secondaryText
-                        background.color = activeFocus ? Theme.surface : Theme.background
-                    }
                 }
 
                 SpinBox {
                     id: newTableCapacity
-                    value: 6
-                    width: 80
-                    leftPadding: 10
-                    rightPadding: 10
-                    topPadding: 10
-                    bottomPadding: 10
-                    font.pixelSize: Theme.fontNormal
-                    background: Rectangle {
-                        color: Theme.background
-                        radius: 4
-                        border.color: Theme.border
-                    }
-                }
-            }
 
-            Button {
-                text: qsTr("Add Table")
-                Layout.fillWidth: true
-                Layout.topMargin: 15
-                leftPadding: 15
-                rightPadding: 15
-                topPadding: 15
-                bottomPadding: 15
-                background: Rectangle {
-                    color: Theme.primary()
-                    radius: 4
+                    Layout.preferredWidth: 90
+                    Layout.preferredHeight: 40
+
+                    editable: true
+
+                    from: 1
+                    to: 100
+                    value: 4
                 }
-                contentItem: Text {
+
+                Button {
                     text: qsTr("Add Table")
-                    color: "white"
-                    font.bold: true
-                    anchors.centerIn: parent
-                    font.pixelSize: Theme.fontNormal
-                }
-                hoverEnabled: false
-                focusPolicy: Qt.NoFocus
-                onClicked: {
-                    if (newTableName.text.trim().length === 0)
-                        return
-                    var success = TableService.addTable(newTableName.text,
-                                                        newTableCapacity.value)
-                    if (success) {
-                        newTableName.text = ""
-                        newTableCapacity.value = 4
+                    Layout.preferredWidth: 105
+                    Layout.preferredHeight: 40
+                    background: Rectangle {
+                        color: Theme.primary()
+                        radius: 4
+                    }
+                    contentItem: Text {
+                        text: qsTr("Add Table")
+                        color: "white"
+                        font.bold: true
+                        anchors.centerIn: parent
+                        font.pixelSize: Theme.fontNormal
+                        horizontalAlignment: Text.AlignHCenter
+                        verticalAlignment: Text.AlignVCenter
+                    }
+                    hoverEnabled: false
+                    focusPolicy: Qt.NoFocus
+                    onClicked: {
+                        if (newTableName.text.trim().length === 0)
+                            return
+                        var success = TableService.addTable(newTableName.text,
+                                                            newTableCapacity.value)
+                        if (success) {
+                            newTableName.text = ""
+                            newTableCapacity.value = 4
+                        }
                     }
                 }
             }
